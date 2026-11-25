@@ -17,6 +17,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Candidate checkpoint paths (prefer the trained epoch 60 checkpoint)
 CHECKPOINT_CANDIDATES = [
+    os.path.join(BASE_DIR, "models", "vegmitra_yolov8n_best.pt"),
     os.path.join(BASE_DIR, "training", "runs", "traffic_finetune_from43_to60_20261101", "weights", "best.pt"),
     os.path.join(BASE_DIR, "training", "weights", "best.pt"),
     os.path.join(BASE_DIR, "yolov8n.pt")

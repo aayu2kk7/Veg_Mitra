@@ -49,7 +49,7 @@ $env:VEGMITRA_DEMO_MODE = "true"
 python serve_dashboard.py
 ```
 
-Open http://localhost:8080. To run image analysis locally, provide the trained checkpoint and the project's inference dependencies. The `.pt` checkpoint is not included in this public repository.
+Open http://localhost:8080. The fine-tuned inference checkpoint is included at `models/vegmitra_yolov8n_best.pt`; install the Python inference dependencies to enable image analysis.
 
 ## Main components
 
@@ -59,12 +59,13 @@ Open http://localhost:8080. To run image analysis locally, provide the trained c
 | `frontend/src/` | React and TypeScript dashboard source. |
 | `serve_dashboard.py` | Python HTTP server, dashboard/API routes, and model-status health endpoint. |
 | `model_analyzer.py` | Still-image detection, bounding-box rendering, and per-approach analysis. |
+| `models/vegmitra_yolov8n_best.pt` | Fine-tuned epoch-60 YOLOv8n checkpoint loaded by the image-analysis API. |
 | `detector.py`, `main.py` | Experimental video-processing code; video-frame and tracking workflow is not implemented. |
 | `training/` | Model training configuration, scripts, and evaluation artifacts. |
 | `VegMitra_MATLAB/` | Intersection traffic simulation files. |
 
 ## Deployment
 
-The Render Blueprint is defined in [`render.yaml`](render.yaml). The live demo link above serves the dashboard. Model and image-inference deployment settings may be configured separately when publishing the checkpoint and inference dependencies.
+The live demo link above serves the dashboard. A static-only site deployment cannot execute the Python YOLO API. For live image inference, deploy `serve_dashboard.py` and its Python dependencies as a web service and route dashboard API requests to it. The service needs enough memory for PyTorch/Ultralytics. The model checkpoint is in this repository; training datasets and input videos are not.
 
 This project is intended for demonstration and evaluation, not operation of municipal traffic equipment.
