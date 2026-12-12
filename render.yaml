@@ -8,6 +8,10 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: VEGMITRA_DEMO_MODE
-        value: "true"
+        value: "false"
       - key: VEGMITRA_REQUIRE_TRAINED_MODEL
         value: "true"
+      - key: VEGMITRA_MODEL
+        value: "models/vegmitra_yolov8n_best.pt"
+      - key: PYTHON_VERSION
+        value: "3.11.11"

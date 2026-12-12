@@ -44,7 +44,7 @@ The latest trained checkpoint is a **vehicle detector**, not a traffic-light-sta
 ### Current project state
 
 - Final training target reached: cumulative epoch 60 (43 epochs in the preceding run plus a 17-epoch continuation from its saved weights).
-- Current best checkpoint: [`training/runs/traffic_finetune_from43_to60_20261101/weights/best.pt`](../training/runs/traffic_finetune_from43_to60_20261101/weights/best.pt).
+- Current best checkpoint: [`models/vegmitra_yolov8n_best.pt`](../models/vegmitra_yolov8n_best.pt), included in the repository for inference. The original training-run copy remains local.
 - Current expanded split: **18,862 train**, **2,037 validation**, and **2,610 test** images, each with a YOLO label file.
 - Final best-checkpoint validation result: **67.7% precision**, **52.8% recall**, **57.7% mAP@50**, **37.0% mAP@50-95**.
 - The current 2,610-image test split has been evaluated for this checkpoint: precision 67.0%, recall 52.2%, mAP@50 57.3%, and mAP@50-95 35.6%. Previous test artifacts were preserved with a `pre_current_epoch60_20261102` suffix.

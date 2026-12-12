@@ -18,11 +18,14 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # Candidate checkpoint paths (prefer the trained epoch 60 checkpoint). A path
 # set through VEGMITRA_MODEL takes precedence for hosted deployments.
 MODEL_PATH_OVERRIDE = os.environ.get("VEGMITRA_MODEL")
+if MODEL_PATH_OVERRIDE and not os.path.isabs(MODEL_PATH_OVERRIDE):
+    MODEL_PATH_OVERRIDE = os.path.join(BASE_DIR, MODEL_PATH_OVERRIDE)
 REQUIRE_TRAINED_MODEL = os.environ.get("VEGMITRA_REQUIRE_TRAINED_MODEL", "false").strip().lower() in {
     "1", "true", "yes", "on"
 }
 EXPECTED_TRAINED_CLASSES = ("car", "motorcycle", "bus", "truck")
 CHECKPOINT_CANDIDATES = ([MODEL_PATH_OVERRIDE] if MODEL_PATH_OVERRIDE else []) + [
+    os.path.join(BASE_DIR, "models", "vegmitra_yolov8n_best.pt"),
     os.path.join(BASE_DIR, "training", "runs", "traffic_finetune_from43_to60_20261101", "weights", "best.pt"),
     os.path.join(BASE_DIR, "training", "weights", "best.pt"),
     os.path.join(BASE_DIR, "yolov8n.pt")
